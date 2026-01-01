@@ -20,6 +20,19 @@ function registerController(controllerInstance: any) {
 registerController(new PatientController());
 registerController(new ImmunizationController());
 
+// OpenAPI Specification
+app.get("/openapi.json", async (req, res) => {
+  const file = Bun.file("./openapi.json");
+  const content = await file.json();
+  res.json(content);
+});
+
+// Swagger Documentation
+import { generateSwaggerHTML } from "./src/utils/swagger";
+app.get("/docs", (req, res) => {
+  res.html(generateSwaggerHTML("/openapi.json"));
+});
+
 // Health Check
 app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "FHIR RNDS API" });

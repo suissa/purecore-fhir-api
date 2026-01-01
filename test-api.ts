@@ -32,6 +32,19 @@ async function runTests() {
     const vaxList = await client.get("/fhir/r4/Immunization");
     console.log("✅ List Immunizations:", vaxList.data);
 
+    // 6. Check Swagger
+    const swagger = await client.get("/docs");
+    console.log(
+      "✅ Swagger UI is available (HTML length):",
+      typeof swagger.data === "string" ? swagger.data.length : "error"
+    );
+
+    const openapi = await client.get("/openapi.json");
+    console.log(
+      "✅ OpenAPI Spec is available (Brand name):",
+      openapi.data.info.title
+    );
+
     console.log("\n✨ All tests completed!");
   } catch (err) {
     console.error("❌ Test failed:", err);

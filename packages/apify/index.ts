@@ -13,7 +13,9 @@ export type ApiRequest = {
 export type ApiResponse = {
   status(code: number): ApiResponse;
   json(data: any): void;
+  html(data: string): void;
   send(data: string | Uint8Array): void;
+  header(name: string, value: string): ApiResponse;
   _status: number;
   _body: any;
   _headers: Record<string, string>;
@@ -65,8 +67,17 @@ export class Apify {
             this._status = code;
             return this;
           },
+          header(name: string, value: string) {
+            this._headers[name] = value;
+            return this;
+          },
           json(data: any) {
+            this._headers["Content-Type"] = "application/json";
             this._body = JSON.stringify(data);
+          },
+          html(data: string) {
+            this._headers["Content-Type"] = "text/html";
+            this._body = data;
           },
           send(data: string | Uint8Array) {
             this._body = data;

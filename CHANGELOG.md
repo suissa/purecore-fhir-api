@@ -13,5 +13,6 @@ All notable changes to this project will be documented in this file.
 - Resource Controllers using custom decorators (`@Get`, `@Post`, `@ValidateFHIR`).
 - RNDS (Rede Nacional de Dados em Saúde) compatible resource profiles.
 - OpenAPI 3.0 specification (`openapi.json`).
+- Integrated Swagger UI documentation at `/docs`.
 - Automated API testing suite (`test-api.ts`).
 - Comprehensive documentation and reports.

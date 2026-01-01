@@ -10,8 +10,9 @@ O projeto foi construído utilizando o ecossistema **Bun** em ambiente **WSL**, 
 
 1.  **Arquitetura de Pacotes Internos**: Criamos as bibliotecas `@purecore/apify` e `@purecore/reqify` do zero para gerenciar rotas e requisições HTTP sem depender de pacotes externos como Express ou Axios.
 2.  **Tipagem Semântica Nominal**: Todos os IDs e recursos FHIR utilizam tipos nominais (Branded Types) para garantir que um `PatientId` nunca seja confundido com um `PractitionerId` em tempo de compilação.
-3.  **Programação Orientada a Decorators**: Utilizamos decorators de TypeScript para definir rotas e validações de forma declarativa, mantendo os controllers limpos e legíveis.
-4.  **Conformidade RNDS**: As estruturas de dados seguem os perfis brasileiros de saúde, integrando recursos como `Patient` (Indivíduo) e `Immunization` (Vacinação).
+3.  **Documentação Swagger Integrada**: A API serve automaticamente uma interface Swagger UI em `/docs`, baseada no arquivo `openapi.json` gerado.
+4.  **Programação Orientada a Decorators**: Utilizamos decorators de TypeScript para definir rotas e validações de forma declarativa, mantendo os controllers limpos e legíveis.
+5.  **Conformidade RNDS**: As estruturas de dados seguem os perfis brasileiros de saúde, integrando recursos como `Patient` (Indivíduo) e `Immunization` (Vacinação).
 
 ## 🛠️ Como funciona
 

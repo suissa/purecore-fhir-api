@@ -45,6 +45,48 @@ async function runTests() {
       openapi.data.info.title
     );
 
+    // 7. List Prescriptions
+    const prescriptions = await client.get("/fhir/r4/MedicationRequest");
+    console.log("✅ List Prescriptions:", prescriptions.data);
+
+    // 8. Create Prescription
+    const newPresc = await client.post("/fhir/r4/MedicationRequest", {
+      resourceType: "MedicationRequest",
+      status: "active",
+      intent: "order",
+      medicationCodeableConcept: {
+        coding: [
+          {
+            system: "http://www.whocc.no/atc",
+            code: "J01CA04",
+            display: "Amoxicillin",
+          },
+        ],
+      },
+      subject: { reference: "Patient/123" },
+    });
+    console.log("✅ Create Prescription:", newPresc.data);
+
+    // 9. Dispense Medication
+    const dispense = await client.post("/fhir/r4/MedicationDispense", {
+      resourceType: "MedicationDispense",
+      status: "completed",
+      medicationCodeableConcept: {
+        coding: [
+          {
+            system: "http://www.whocc.no/atc",
+            code: "J01CA04",
+            display: "Amoxicillin",
+          },
+        ],
+      },
+      subject: { reference: "Patient/123" },
+      authorizingPrescription: [
+        { reference: `MedicationRequest/${newPresc.data.id}` },
+      ],
+    });
+    console.log("✅ Dispense Medication:", dispense.data);
+
     console.log("\n✨ All tests completed!");
   } catch (err) {
     console.error("❌ Test failed:", err);

@@ -81,6 +81,74 @@
           }
         }
       }
+    },
+    "/fhir/r4/MedicationRequest": {
+      "get": {
+        "summary": "List Prescriptions",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/MedicationRequest" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Prescription",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MedicationRequest" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Prescription created"
+          }
+        }
+      }
+    },
+    "/fhir/r4/MedicationDispense": {
+      "get": {
+        "summary": "List Dispenses",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/MedicationDispense" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Dispense Medication",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MedicationDispense" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Medication dispensed"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -109,6 +177,38 @@
           "vaccineCode": { "type": "object" },
           "patient": { "type": "object" },
           "occurrenceDateTime": { "type": "string", "format": "date-time" }
+        }
+      },
+      "MedicationRequest": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "status",
+          "intent",
+          "medicationCodeableConcept",
+          "subject"
+        ],
+        "properties": {
+          "resourceType": { "type": "string", "enum": ["MedicationRequest"] },
+          "status": { "type": "string" },
+          "intent": { "type": "string" },
+          "medicationCodeableConcept": { "type": "object" },
+          "subject": { "type": "object" }
+        }
+      },
+      "MedicationDispense": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "status",
+          "medicationCodeableConcept",
+          "subject"
+        ],
+        "properties": {
+          "resourceType": { "type": "string", "enum": ["MedicationDispense"] },
+          "status": { "type": "string" },
+          "medicationCodeableConcept": { "type": "object" },
+          "subject": { "type": "object" }
         }
       }
     }

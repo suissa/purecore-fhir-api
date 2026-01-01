@@ -9,6 +9,8 @@ export type PractitionerId = Brand<string, "PractitionerId">;
 export type EncounterId = Brand<string, "EncounterId">;
 export type OrganizationId = Brand<string, "OrganizationId">;
 export type ImmunizationId = Brand<string, "ImmunizationId">;
+export type MedicationRequestId = Brand<string, "MedicationRequestId">;
+export type MedicationDispenseId = Brand<string, "MedicationDispenseId">;
 
 export interface FHIRResource {
   resourceType: string;
@@ -92,4 +94,74 @@ export interface Bundle<T extends FHIRResource> extends FHIRResource {
     fullUrl?: string;
     resource?: T;
   }[];
+}
+
+export interface MedicationRequest extends FHIRResource {
+  resourceType: "MedicationRequest";
+  status:
+    | "active"
+    | "on-hold"
+    | "cancelled"
+    | "completed"
+    | "entered-in-error"
+    | "stopped"
+    | "draft"
+    | "unknown";
+  intent:
+    | "proposal"
+    | "plan"
+    | "order"
+    | "original-order"
+    | "reflex-order"
+    | "filler-order"
+    | "instance-order"
+    | "option";
+  medicationCodeableConcept: {
+    coding: {
+      system: string;
+      code: string;
+      display?: string;
+    }[];
+  };
+  subject: {
+    reference: string;
+  };
+  authoredOn?: string;
+  requester?: {
+    reference: string;
+  };
+}
+
+export interface MedicationDispense extends FHIRResource {
+  resourceType: "MedicationDispense";
+  status:
+    | "preparation"
+    | "in-progress"
+    | "cancelled"
+    | "on-hold"
+    | "completed"
+    | "entered-in-error"
+    | "stopped"
+    | "declined"
+    | "unknown";
+  medicationCodeableConcept: {
+    coding: {
+      system: string;
+      code: string;
+      display?: string;
+    }[];
+  };
+  subject: {
+    reference: string;
+  };
+  authorizingPrescription?: {
+    reference: string;
+  }[];
+  whenHandedOver?: string;
+  quantity?: {
+    value: number;
+    unit: string;
+    system: string;
+    code: string;
+  };
 }

@@ -2,6 +2,7 @@ import { apify } from "./packages/apify";
 import { PatientController } from "./src/controllers/PatientController";
 import { ImmunizationController } from "./src/controllers/ImmunizationController";
 import { ROUTES_KEY, type RouteDefinition } from "./src/decorators/api";
+import { PharmacyController } from "./src/controllers/PharmacyController";
 
 const app = apify();
 
@@ -19,6 +20,7 @@ function registerController(controllerInstance: any) {
 // Register Controllers
 registerController(new PatientController());
 registerController(new ImmunizationController());
+registerController(new PharmacyController());
 
 // OpenAPI Specification
 app.get("/openapi.json", async (req, res) => {

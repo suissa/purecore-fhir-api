@@ -1,0 +1,99 @@
+$ bun run test-api.ts
+­ƒº¬ Starting API Tests...
+Ô£à Health Check: {
+  status: "ok",
+  service: "FHIR RNDS API",
+}
+Ô£à List Patients: [
+  {
+    resourceType: "Patient",
+    id: "123",
+    name: [
+      [Object ...]
+    ],
+    gender: "male",
+    birthDate: "1980-01-01",
+  }
+]
+Ô£à Create Patient: {
+  resourceType: "Patient",
+  name: [
+    {
+      text: "Teste User",
+    }
+  ],
+  gender: "female",
+  id: "06mbhvc9t",
+}
+Ô£à Validation Test (Expected Error): {
+  error: "Invalid resourceType. Expected Patient",
+}
+Ô£à List Immunizations: [
+  {
+    resourceType: "Immunization",
+    id: "vax-1",
+    status: "completed",
+    vaccineCode: {
+      coding: [
+        [Object ...]
+      ],
+    },
+    patient: {
+      reference: "Patient/123",
+    },
+    occurrenceDateTime: "2021-05-20T10:00:00Z",
+  }
+]
+Ô£à Swagger UI is available (HTML length): 1431
+Ô£à OpenAPI Spec is available (Brand name): Purecore FHIR RNDS API
+Ô£à List Prescriptions: [
+  {
+    resourceType: "MedicationRequest",
+    id: "presc-1",
+    status: "active",
+    intent: "order",
+    medicationCodeableConcept: {
+      coding: [
+        [Object ...]
+      ],
+    },
+    subject: {
+      reference: "Patient/123",
+    },
+    authoredOn: "2026-01-01T10:00:00Z",
+  }
+]
+Ô£à Create Prescription: {
+  resourceType: "MedicationRequest",
+  status: "active",
+  intent: "order",
+  medicationCodeableConcept: {
+    coding: [
+      [Object ...]
+    ],
+  },
+  subject: {
+    reference: "Patient/123",
+  },
+  id: "gybkd9",
+}
+Ô£à Dispense Medication: {
+  resourceType: "MedicationDispense",
+  status: "completed",
+  medicationCodeableConcept: {
+    coding: [
+      [Object ...]
+    ],
+  },
+  subject: {
+    reference: "Patient/123",
+  },
+  authorizingPrescription: [
+    {
+      reference: "MedicationRequest/gybkd9",
+    }
+  ],
+  id: "disp-bcbj5t",
+}
+
+Ô£¿ All tests completed!

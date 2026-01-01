@@ -1,8 +1,11 @@
 {
-  "name": "fhir",
+  "version": "0.0.1",
+  "name": "purecore-fhir-api",
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "author": "suissAI <suissaidev@gmail.com>",
+  "license": "CEL",
   "devDependencies": {
     "@types/bun": "latest"
   },

@@ -14,5 +14,7 @@ All notable changes to this project will be documented in this file.
 - RNDS (Rede Nacional de Dados em Saúde) compatible resource profiles.
 - OpenAPI 3.0 specification (`openapi.json`).
 - Integrated Swagger UI documentation at `/docs`.
+- New behavior-driven tests using `@purecore/one-spec-4-all`.
+- Added npm scripts for development and testing.
 - Automated API testing suite (`test-api.ts`).
 - Comprehensive documentation and reports.

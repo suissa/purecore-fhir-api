@@ -1,0 +1,26 @@
+
+ [45m[1m[37m ONE-SPEC-4-ALL [0m [2mv0.1.0[0m
+
+ [96mDEV[0m [2mScanning for [36m.spec.ts[0m files in [90m/mnt/d/www/Freelas/PROJETOS_OPENSOURCE/MEUS/@purecore/SEGURANCA/FHIR[0m[0m
+
+ [2mFound[0m [1m1[0m [2mtest files[0m
+
+[90m ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ[0m
+
+
+[K [1m[31mÔ£û[0m [90mspec/[0m[1m[31mfhir.spec.ts[0m [1m[31m1 failed[0m [90m(9ms)[0m
+   [1m[31mÔ£û[0m [1m[31mModule import[0m [90m9ms[0m
+     [1m[31mÔåÆ[0m [2mundefined is not an object (evaluating 'fhir.forceReturn({
+    resourceType: "Patient",
+    id: "123",
+    status: 200
+  }).listPatients')[0m
+
+[90m ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ ÔöÇ[0m
+
+ [1mTest Files[0m  [1m[31m1 failed[0m | [1m[32m0 passed[0m [2m(1)[0m
+ [1m     Tests[0m  [1m[31m1 failed[0m |  [2m(1)[0m
+ [1m  Duration[0m  9ms
+
+ [41m[1m[37m FAIL [0m [1m[31mTests failed. Check the output above.[0m
+

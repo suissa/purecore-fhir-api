@@ -6,10 +6,19 @@
   "private": true,
   "author": "suissAI <suissaidev@gmail.com>",
   "license": "CEL",
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run --hot index.ts",
+    "test": "one-spec-4-all",
+    "test:api": "bun run test-api.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "@purecore/one-spec-4-all": "^0.2.0"
   }
 }

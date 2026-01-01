@@ -3,6 +3,9 @@
   "workspaces": {
     "": {
       "name": "fhir",
+      "dependencies": {
+        "@purecore/one-spec-4-all": "^0.2.0",
+      },
       "devDependencies": {
         "@types/bun": "latest",
       },
@@ -12,6 +15,8 @@
     },
   },
   "packages": {
+    "@purecore/one-spec-4-all": ["@purecore/one-spec-4-all@0.2.0", "", { "dependencies": { "@types/node": "latest", "undici-types": "~7.16.0" }, "bin": { "one-spec-4-all": "src/cli.ts", "os4all": "src/cli.ts", "1spec": "src/cli.ts", "testall": "src/cli.ts" } }, "sha512-Cfg/yBRIAdiAZSbiSpQFBsIE1UwbGuTpyn2F+bocIWK6MXwzvvZwNbf2c9S9TsiWyl4OQcHSe3Pbv9LWoIV6mw=="],
+
     "@types/bun": ["@types/bun@1.3.5", "", { "dependencies": { "bun-types": "1.3.5" } }, "sha512-RnygCqNrd3srIPEWBd5LFeUYG7plCoH2Yw9WaZGyNmdTEei+gWaHqydbaIRkIkcbXwhBT94q78QljxN0Sk838w=="],
 
     "@types/node": ["@types/node@25.0.3", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-W609buLVRVmeW693xKfzHeIV6nJGGz98uCPfeXI1ELMLXVeKYZ9m15fAMSaUPBHYLGFsVRcMmSCksQOrZV9BYA=="],

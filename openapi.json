@@ -1,0 +1,116 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Purecore FHIR RNDS API",
+    "description": "State-of-the-art FHIR API for RNDS (Rede Nacional de Dados em Saúde) integration.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local server"
+    }
+  ],
+  "paths": {
+    "/fhir/r4/Patient": {
+      "get": {
+        "summary": "List Patients",
+        "description": "Retrieve a list of patients from the RNDS network.",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Patient" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Patient",
+        "description": "Register a new patient in the RNDS network.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Patient" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Patient created"
+          }
+        }
+      }
+    },
+    "/fhir/r4/Immunization": {
+      "get": {
+        "summary": "List Immunizations",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Immunization" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Register Immunization",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Immunization" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Immunization registered"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Patient": {
+        "type": "object",
+        "required": ["resourceType"],
+        "properties": {
+          "resourceType": { "type": "string", "enum": ["Patient"] },
+          "id": { "type": "string" },
+          "name": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "text": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "Immunization": {
+        "type": "object",
+        "required": ["resourceType", "status", "vaccineCode"],
+        "properties": {
+          "resourceType": { "type": "string", "enum": ["Immunization"] },
+          "status": { "type": "string" },
+          "vaccineCode": { "type": "object" },
+          "patient": { "type": "object" },
+          "occurrenceDateTime": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+­ƒº¬ Starting API Tests...
+Ô£à Health Check: {
+  status: "ok",
+  service: "FHIR RNDS API",
+}
+Ô£à List Patients: [
+  {
+    resourceType: "Patient",
+    id: "123",
+    name: [
+      [Object ...]
+    ],
+    gender: "male",
+    birthDate: "1980-01-01",
+  }
+]
+Ô£à Create Patient: {
+  resourceType: "Patient",
+  name: [
+    {
+      text: "Teste User",
+    }
+  ],
+  gender: "female",
+  id: "xemuapr0n",
+}
+Ô£à Validation Test (Expected Error): {
+  error: "Invalid resourceType. Expected Patient",
+}
+Ô£à List Immunizations: [
+  {
+    resourceType: "Immunization",
+    id: "vax-1",
+    status: "completed",
+    vaccineCode: {
+      coding: [
+        [Object ...]
+      ],
+    },
+    patient: {
+      reference: "Patient/123",
+    },
+    occurrenceDateTime: "2021-05-20T10:00:00Z",
+  }
+]
+
+Ô£¿ All tests completed!
